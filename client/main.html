@@ -1,0 +1,44 @@
+<head>
+  <title>Meteor Task App</title>
+</head>
+
+<body>
+  <div class="app-card">
+    {{#if currentUser}}
+      {{> taskApp}}
+    {{else}}
+      {{> loginForm}}
+    {{/if}}
+  </div>
+</body>
+
+
+<template name="loginForm">
+  <form id="login-form">
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <button type="submit">Login / Register</button>
+  </form>
+</template>
+
+<template name="taskApp">
+  <h2>Your Task List</h2>
+  <br>
+  <form id="add-task-form">
+    <input type="text" name="title" placeholder="Task Title" required>
+    <input type="text" name="description" placeholder="Task Description" required>
+    <button type="submit">Add Task</button>
+  </form>
+
+  <ul>
+    {{#each tasks}}
+      <li>
+        <strong>{{title}}</strong> - {{description}}
+        <button class="edit-task" data-id="{{_id}}">Edit</button>
+        <button class="delete-task" data-id="{{_id}}">Delete</button>
+      </li>
+    {{/each}}
+  </ul>
+
+  <button id="logout">Logout</button>
+</template>

@@ -1,0 +1,127 @@
+/* === Page Layout === */
+body {
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: linear-gradient(135deg, #eeeef2 0%, #764ba2 100%);
+  min-height: 100vh;
+  margin: 0;
+
+  /* center horizontally, stick near the top */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 40px;
+  color: #333;
+}
+
+/* === Shared container === */
+form,
+ul,
+h2,
+button {
+  margin: 0;
+  padding: 0;
+}
+
+/* Card wrapper for both login & task list */
+#login-form,
+#add-task-form,
+ul,
+h2,
+#logout {
+  width: 100%;
+}
+
+.app-card {
+  background: #fff;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  max-width: 420px;
+  width: 100%;
+}
+
+/* === Headings === */
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 600;
+  color: #4a4a4a;
+}
+
+/* === Forms === */
+#login-form,
+#add-task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+#login-form input,
+#add-task-form input {
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+  transition: border 0.2s;
+}
+
+#login-form input:focus,
+#add-task-form input:focus {
+  border-color: #667eea;
+  outline: none;
+}
+
+/* === Buttons === */
+button {
+  background: #667eea;
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: #556cd6;
+}
+
+/* Logout button distinct */
+#logout {
+  display: block;
+  margin: 20px auto 0;
+  background: #ff5c5c;
+}
+
+#logout:hover {
+  background: #e14a4a;
+}
+
+/* === Task List === */
+ul {
+  list-style: none;
+  margin-top: 10px;
+}
+
+li {
+  background: #f8f8f8;
+  padding: 10px 12px;
+  border-radius: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  transition: background 0.2s;
+}
+
+li:hover {
+  background: #ececec;
+}
+
+li button {
+  margin-left: 8px;
+  padding: 5px 10px;
+  font-size: 13px;
+}
